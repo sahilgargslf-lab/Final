@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Happy Birthday Muskan</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #fde2e4, #fadadd);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Georgia', serif;
+  overflow: hidden;
+}
+
+.card {
+  background: white;
+  padding: 35px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+  animation: fadeIn 2s ease;
+  max-width: 330px;
+}
+
+img {
+  width: 180px;
+  border-radius: 14px;
+  margin-bottom: 20px;
+  opacity: 0;
+  animation: photoFade 2s ease forwards;
+  animation-delay: 1s;
+}
+
+h1 {
+  color: #c9184a;
+  font-size: 2.3em;
+  margin-bottom: 15px;
+}
+
+#message {
+  font-size: 1.15em;
+  color: #444;
+  line-height: 1.6;
+  min-height: 120px;
+}
+
+.signature {
+  margin-top: 25px;
+  font-size: 0.9em;
+  color: #888;
+  opacity: 0;
+  animation: fadeIn 2s ease forwards;
+  animation-delay: 6s;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes photoFade {
+  to { opacity: 1; }
+}
+
+.heart {
+  position: absolute;
+  font-size: 18px;
+  animation: float 6s infinite ease-in;
+  color: #ff4d6d;
+}
+
+@keyframes float {
+  from { bottom: -10%; opacity: 1; }
+  to { bottom: 110%; opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background Music -->
+<audio autoplay loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+
+  <!-- 🔁 Replace image.jpg with her photo name -->
+  <img src="image.jpg" alt="Muskan">
+
+  <h1>Happy Birthday Muskan 🎂</h1>
+
+  <div id="message"></div>
+
+  <div class="signature">
+    — Sahil 🤍
+  </div>
+</div>
+
+<script>
+const text = `Some people make life more beautiful
+simply by being in it.
+
+You were one of them 🤍`;
+
+let i = 0;
+const speed = 50;
+const target = document.getElementById("message");
+
+function typeText() {
+  if (i < text.length) {
+    target.innerHTML += text[i] === "\n" ? "<br>" : text[i];
+    i++;
+    setTimeout(typeText, speed);
+  }
+}
+
+typeText();
+
+// floating hearts
+for (let i = 0; i < 18; i++) {
+  let heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDelay = Math.random() * 5 + "s";
+  document.body.appendChild(heart);
+}
+</script>
+
+</body>
+</html>
